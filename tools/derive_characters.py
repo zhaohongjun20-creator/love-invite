@@ -8,7 +8,7 @@ import os, sys
 from PIL import Image
 
 sys.stdout.reconfigure(errors="replace")
-PROJ = r"C:/Users/15804/Documents/love-invite"
+PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOODS = ["normal", "shy", "happy", "excited", "love"]
 
 # (源目录, 输出目录, 色相带低/高(度), 色相偏移(度), 饱和度倍率, 亮度倍率, 角色)
@@ -37,6 +37,9 @@ def shift_hue(img, lo, hi, shift, sat_mul, val_mul):
     return out
 
 def main():
+    if "--force" not in sys.argv:
+        print("已停用：色相置换会覆盖现在的六套立绘。真要跑请加 --force。")
+        return
     total = 0
     for src_dir, dst_dir, lo, hi, shift, sat_mul, val_mul, name in VARIANTS:
         os.makedirs(os.path.join(PROJ, dst_dir), exist_ok=True)

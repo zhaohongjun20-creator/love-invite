@@ -15,6 +15,10 @@ function currentKey() {
 function setCurrent(k) {
   if (!SETS[k]) return;
   try { wx.setStorageSync(KEY, k); } catch (e) {}
+  try {
+    const app = getApp();
+    if (app && app.globalData) app.globalData.charName = SETS[k].name;
+  } catch (e) {}
 }
 
 /** 取某一套角色的配置；不传 key 就取当前选中的 */
@@ -33,9 +37,22 @@ function options() {
   }));
 }
 
+/** 下拉刷新区域跟角色主题走（变量写在子节点上，盖不到 page 本身） */
+function paintWindow(t) {
+  if (typeof wx === 'undefined' || !wx.setBackgroundColor || !t || !t.page) return;
+  try {
+    wx.setBackgroundColor({
+      backgroundColor: t.page,
+      backgroundColorTop: t.bg1 || t.page,
+      backgroundColorBottom: t.bg3 || t.page
+    });
+  } catch (e) {}
+}
+
 /** 页面根节点内联主题变量（按角色换肤） */
 function themeStyle(ch) {
   const t = (ch && ch.theme) || {};
+  paintWindow(t);
   const order = ['page','bg1','bg2','bg3','accent','accent2','accentDeep','mid','border','borderSoft','tint','tint2','opt1','opt2','shadow','shadow2','frameBg'];
   return order.filter(k => t[k])
     .map(k => '--fv-' + k.replace(/([A-Z])/g, '-$1').toLowerCase() + ':' + t[k])

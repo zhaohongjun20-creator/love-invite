@@ -175,7 +175,7 @@ Page({
       date: this.picked.date || '',
       note: pickRandom(SWEET_WORDS),
       sender: (this.data.sender || '').trim() || '那个想约你的人',
-      charName: app.globalData.charName,
+      charName: character.getCharacter().name,
       createdAt: Date.now()
     };
     app.savePlan(plan);

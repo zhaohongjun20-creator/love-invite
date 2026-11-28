@@ -3,9 +3,12 @@
   "packOptions": {
     "ignore": [
       { "type": "file", "value": "preview.html" },
+      { "type": "file", "value": "preview.html.bak" },
       { "type": "folder", "value": "assets/raw" },
       { "type": "folder", "value": "tools" },
       { "type": "folder", "value": "docs" },
+      { "type": "folder", "value": "web" },
+      { "type": "folder", "value": "deploy" },
       { "type": "folder", "value": "cloudfunctions" }
     ],
     "include": []

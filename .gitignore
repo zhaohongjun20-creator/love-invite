@@ -8,3 +8,5 @@ button_cover.jpg
 
 node_modules/
 .DS_Store
+__pycache__/
+*.pyc

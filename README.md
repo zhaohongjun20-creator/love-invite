@@ -39,9 +39,10 @@
 4. 编译即可看到封面页
 
 > 想立刻看效果但不想开开发者工具？直接双击 **`preview.html`**。
-> 它是**单文件自包含**的（立绘已内联成 base64，419KB），双击即开、也能直接发给别人看；
+> 它是**单文件自包含**的（六套立绘已内联成 base64），双击即开、也能直接发给别人看；
 > 含角色切换、完整流程、BGM、卡片生成。
-> 换了 `assets/char/` 里的立绘之后，跑一次 `python tools/inline_preview_images.py` 重新内联即可。
+> 换了 `assets/char/` 里的立绘之后，跑一次 `python tools/inline_preview_images.py` 重新内联。
+> 同一条命令会把 `deploy/public/index.html` 同步成同一份预览。
 > （预览版是纯前端的展示页，不连云端；邀请码 / 回复这类双人功能要在小程序里用。）
 
 ---
@@ -56,10 +57,11 @@ love-date-miniprogram/
 ├── sitemap.json
 ├── config/
 │   ├── character.js                 ★ 角色配置（立绘 / 矢量「一个开关」）
-│   └── cloud.js                     云服务公开配置（endpoint / publishableKey）
+│   └── cloud.js                     云开发环境 ID（可留空，用默认环境）
 ├── assets/
-│   ├── char/                        ★ 5 张立绘 720×1021，共 968KB（进包体）
-│   │   └── normal / shy / happy / excited / love .jpg
+│   ├── char/                        ★ 六套 × 5 张立绘，720×1021（进包体）
+│   │   ├── normal / shy / happy / excited / love .jpg   小桃
+│   │   ├── girl2/  girl3/  male/  male2/  male3/         其余五套，文件名相同
 │   └── raw/                         1024×1536 源图（已排除，不进包也不进 git）
 ├── components/
 │   └── anime-girl/                  ★ 二次元形象组件（立绘相框 + 矢量兜底）
@@ -79,7 +81,8 @@ love-date-miniprogram/
 │   └── music.js                     八音盒 BGM（WebAudio 现场合成）
 ├── docs/                            效果截图
 ├── tools/
-│   └── inline_preview_images.py     换立绘后重跑，刷新单文件预览
+│   ├── inline_preview_images.py     换立绘后重跑，刷新 preview.html 和 deploy 预览
+│   └── process_portraits.py         把成图裁成 720×1021（不连任何图像接口）
 └── preview.html                     网页预览版（单文件自包含，双击即开）
 ```
 
@@ -87,23 +90,22 @@ love-date-miniprogram/
 
 ## 三、二次元形象怎么做的
 
-**默认方案：AI 生成的韩漫/条漫风格立绘（CogView）**，**3 女 3 男六套**，封面上一键切换，且每套角色自带专属界面主题色。
+**默认方案：韩漫/条漫风格立绘，3 女 3 男六套**，封面上一键切换，且每套角色自带专属界面主题色。
 
-| 套装 | 角色 | 立绘位置 | 包体 |
-|---|---|---|---|
-| 类别 | 角色 | 立绘路径 | 主题 |
-|---|---|---|---|
-| 女生 | 小桃 | `assets/char/*.jpg` | 樱花粉 |
-| 女生 | 星柠 | `assets/char/girl2/*.jpg` | 星夜蓝紫 |
-| 女生 | 柚茶 | `assets/char/girl3/*.jpg` | 暖橘 |
-| 男生 | 小川 | `assets/char/male/*.jpg` | 青蓝 |
-| 男生 | 墨白 | `assets/char/male2/*.jpg` | 墨绿文艺 |
-| 男生 | 炎阳 | `assets/char/male3/*.jpg` | 红黑热血 |
+| 角色 | 立绘路径 | 主题 |
+|---|---|---|
+| 小桃 | `assets/char/*.jpg` | 樱花粉 |
+| 星柠 | `assets/char/girl2/*.jpg` | 星夜蓝紫 |
+| 柚茶 | `assets/char/girl3/*.jpg` | 暖橘 |
+| 小川 | `assets/char/male/*.jpg` | 青蓝 |
+| 墨白 | `assets/char/male2/*.jpg` | 墨绿文艺 |
+| 炎阳 | `assets/char/male3/*.jpg` | 红黑热血 |
 
-半写实五官、细线稿、发丝分缕、柔和渐变上色 —— 也就是那种「条漫男主女主」的质感。
+半写实五官、细线稿、发丝分缕、柔和渐变上色 —— 也就是那种「条漫男主女主」的质感，不是 Q 版头像。
 
-一致性是重点：每套都先出 1 张基准图（`normal`），其余 4 张全部**以基准图做图生图**，
-只改表情，所以同一套里的 5 张是同一个角色、同一套衣服、同一个背景和光照。
+一致性是重点：每套都先出 1 张基准图（`normal`），其余 4 张全部**以基准图做参考只改表情**，
+所以同一套里的 5 张是同一个角色、同一套衣服、同一个背景和光照。
+仓库不保存图像接口密钥。成图放进对应目录后，用 `python tools/process_portraits.py --src <成图目录>` 裁成 720×1021，再跑 `python tools/inline_preview_images.py`。
 
 | 心情 | 触发场景 | 画面 |
 |---|---|---|
@@ -257,7 +259,7 @@ love-date-miniprogram/
 
 | 能力 | 原版 love_invite.html | 现在 |
 |---|---|---|
-| 二次元形象 | 无（只有 emoji） | AI 生成的韩漫风立绘，**男女生两套**，各 5 种表情随流程自动切换 |
+| 二次元形象 | 无（只有 emoji） | 韩漫风立绘，**六套角色**，各 5 种表情随流程自动切换 |
 | 步骤引导 | 无 | 时间 → 地点 → 干什么 三步指示器 |
 | 精确日期 | 只能选「本周六下午」这种文字 | 额外支持日期 + 时间选择器，可算倒计时 |
 | 倒计时 | 无 | 封面与清单页自动显示「还有 N 天」 |
