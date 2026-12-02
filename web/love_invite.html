@@ -224,7 +224,7 @@ function goStep(id) {
 function bindOpts(id, key, next) {
   document.getElementById(id).addEventListener("click", e => {
     const opt = e.target.closest(".opt");
-    if (!opt) return;
+    if (!opt || opt.classList.contains("custom") || !opt.dataset.v) return;
     picked[key] = opt.dataset.v;
     goStep(next);
   });

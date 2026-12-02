@@ -88,13 +88,15 @@ Page({
             }
           };
 
-          // 把立绘也画进卡片；万一取不到图，自动退化成无立绘版式，不影响出图
+          // 画当前角色的心动立绘；取不到图就退化成无立绘版式
+          const ch = character.getCharacter(this.data.charSet);
+          const portraitSrc = (ch.images && (ch.images.love || ch.images.normal)) || '';
           let portrait = null;
           try {
             portrait = canvas.createImage();
             portrait.onload = () => finish(portrait);
             portrait.onerror = () => finish(null);
-            portrait.src = '/assets/char/love.jpg';
+            portrait.src = portraitSrc;
           } catch (e) {
             portrait = null;
           }
@@ -108,12 +110,22 @@ Page({
 
   drawCard(ctx, plan, countText, portrait) {
     const hasPortrait = !!(portrait && portrait.width && portrait.height);
+    const ch = character.getCharacter(this.data.charSet);
+    const T = (ch && ch.theme) || {};
+    const cA = T.accent || '#e8556e';
+    const cA2 = T.accent2 || '#ff8fb0';
+    const cD = T.accentDeep || '#c2185b';
+    const cM = T.mid || '#b0395c';
+    const cB = T.borderSoft || '#ffd6e2';
+    const cT = T.tint || '#ffe3ec';
+    const cO1 = T.opt1 || '#fff3f6';
+    const cO2 = T.opt2 || '#ffe6ee';
 
-    // 背景渐变
+    // 背景渐变跟角色主题走
     const grad = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
-    grad.addColorStop(0, '#ffdde1');
-    grad.addColorStop(0.55, '#ffb8c8');
-    grad.addColorStop(1, '#ffc9a8');
+    grad.addColorStop(0, cO1);
+    grad.addColorStop(0.55, cO2);
+    grad.addColorStop(1, cA2);
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
@@ -141,7 +153,7 @@ Page({
       // 两侧小爱心
       ctx.textAlign = 'center';
       ctx.font = '30px sans-serif';
-      ctx.fillStyle = '#ff9db4';
+      ctx.fillStyle = cA2;
       ctx.fillText('💗', px - 34, py + 40);
       ctx.fillText('💗', px + pw + 34, py + ph - 26);
     } else {
@@ -153,16 +165,16 @@ Page({
     // ---- 标题 ----
     const titleY = hasPortrait ? 486 : 430;
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#e8556e';
+    ctx.fillStyle = cA;
     ctx.font = 'bold 48px sans-serif';
     ctx.fillText('约会确认书', 375, titleY);
 
-    ctx.fillStyle = '#9a8d95';
+    ctx.fillStyle = cM;
     ctx.font = '25px sans-serif';
     ctx.fillText('已由本人郑重勾选 ♥', 375, titleY + 42);
 
     // 分割线
-    ctx.strokeStyle = '#ffdce6';
+    ctx.strokeStyle = cB;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(120, titleY + 80);
@@ -183,10 +195,10 @@ Page({
       const x = colX[i % 2];
       const y = y0 + Math.floor(i / 2) * 128;
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#b9a3ad';
+      ctx.fillStyle = cM;
       ctx.font = '25px sans-serif';
       ctx.fillText(cell[0], x, y);
-      ctx.fillStyle = '#c2185b';
+      ctx.fillStyle = cD;
       ctx.font = 'bold 29px sans-serif';
       const after = this.wrapText(ctx, String(cell[1] || '—'), x, y + 42, 266, 38);
       if (after > gridBottom) gridBottom = after;
@@ -200,19 +212,20 @@ Page({
       const bw = tw + 62;
       const by = gridBottom + 22;
       if (by + 52 < 936) {
-        ctx.fillStyle = '#ffe3ec';
+        ctx.fillStyle = cT;
         this.roundRect(ctx, 375 - bw / 2, by, bw, 52, 26);
         ctx.fill();
-        ctx.fillStyle = '#e8556e';
+        ctx.fillStyle = cA;
         ctx.fillText(countText, 375, by + 35);
       }
     }
 
     // 页脚
+    const signed = (ch && ch.name) || '我';
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#b0395c';
+    ctx.fillStyle = cM;
     ctx.font = '27px sans-serif';
-    ctx.fillText('— 来自那个想和你约会的人 💘', 375, 972);
+    ctx.fillText('— ' + signed + ' 亲笔 💘', 375, 972);
   },
 
   wrapText(ctx, text, x, y, maxWidth, lineHeight) {

@@ -1,10 +1,16 @@
 /* app.wxss —— 全局样式 */
 page {
-  background: linear-gradient(165deg, #ffeaf1 0%, #ffd6e4 48%, #ffe0cf 100%);
+  background: #f3edf0;
   min-height: 100%;
   color: #6d4c5b;
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* 换角色时整页渐变跟着主题变量走（变量挂在根节点上，盖住 page 的底色） */
+.theme-root {
+  min-height: 100vh;
+  background: linear-gradient(165deg, var(--fv-bg1, #ffeaf1) 0%, var(--fv-bg2, #ffd6e4) 48%, var(--fv-bg3, #ffe0cf) 100%);
 }
 
 /* 去除 button 默认边框 */

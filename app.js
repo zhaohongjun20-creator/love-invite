@@ -11,6 +11,10 @@ App({
   onLaunch() {
     // 尽早初始化云开发（失败不影响启动，invite.js 里有离线兜底）
     cloudApi.init();
+    try {
+      const character = require('./utils/character.js');
+      this.globalData.charName = character.getCharacter().name;
+    } catch (e) {}
     // 恢复上一次的约会计划（用于封面倒计时）
     try {
       const plan = wx.getStorageSync(STORAGE_KEY);
