@@ -58,43 +58,67 @@ const THEMES = {
     opt1: '#f3f8f4', opt2: '#e3f0e7', shadow: '62,124,91', shadow2: '72,133,99',
     frameBg: '#ecf3ee'
   },
-  flame: {   // 炎阳 · 红黑
+  flame: {   // 炎阳 · 落日红焰
     page: '#f9ebe6', bg1: '#ffeee7', bg2: '#ffc2ac', bg3: '#ffd0bd',
     accent: '#e8452e', accent2: '#ff7a5c', accentDeep: '#b02a18', mid: '#a83c2c',
     border: '#ffc4b8', borderSoft: '#ffd6cb', tint: '#ffe0d8', tint2: '#ff9d84',
     opt1: '#fff5f2', opt2: '#ffe4db', shadow: '232,69,46', shadow2: '236,80,58',
     frameBg: '#ffefe9'
+  },
+  tide: {    // 汐月 · 汐海棱镜蓝（海边电车）
+    page: '#edf2f7', bg1: '#eaf4fb', bg2: '#cfe4f7', bg3: '#dde8f5',
+    accent: '#2f6ea8', accent2: '#63a4de', accentDeep: '#1d4975', mid: '#385d82',
+    border: '#b5d2ec', borderSoft: '#cde1f2', tint: '#d9ebf8', tint2: '#8ec0eb',
+    opt1: '#f0f7fc', opt2: '#dfeef9', shadow: '47,110,168', shadow2: '66,132,190',
+    frameBg: '#e4f0fa'
+  },
+  soda: {    // 夏柠 · 夏日汽水青（海边贩卖机）
+    page: '#ebf5f6', bg1: '#e6f9fa', bg2: '#c7eff2', bg3: '#ddf5f0',
+    accent: '#1f9aa8', accent2: '#56c6d1', accentDeep: '#136b78', mid: '#2b7a85',
+    border: '#a9dfe6', borderSoft: '#c8ecf0', tint: '#d7f4f7', tint2: '#82d6de',
+    opt1: '#eefafb', opt2: '#daf3f6', shadow: '31,154,168', shadow2: '52,175,188',
+    frameBg: '#e2f7f9'
   }
 };
 
 const SETS = {
   girl: {
-    key: 'girl', name: '小桃', label: '女生', avatar: '👧',
+    key: 'girl', name: '小桃', label: '小桃', avatar: '🌸',
     useImage: true, theme: THEMES.peach,
     images: build('/assets/char')
   },
   girl2: {
-    key: 'girl2', name: '星柠', label: '星夜', avatar: '🌟',
+    key: 'girl2', name: '星柠', label: '星柠', avatar: '🌙',
     useImage: true, theme: THEMES.lemon,
     images: build('/assets/char/girl2')
   },
   girl3: {
-    key: 'girl3', name: '柚茶', label: '元气', avatar: '🍊',
+    key: 'girl3', name: '柚茶', label: '柚茶', avatar: '🍊',
     useImage: true, theme: THEMES.pomelo,
     images: build('/assets/char/girl3')
   },
+  girl4: {
+    key: 'girl4', name: '汐月', label: '汐月', avatar: '🚃',
+    useImage: true, theme: THEMES.tide,
+    images: build('/assets/char/girl4')
+  },
+  girl5: {
+    key: 'girl5', name: '夏柠', label: '夏柠', avatar: '🫧',
+    useImage: true, theme: THEMES.soda,
+    images: build('/assets/char/girl5')
+  },
   boy: {
-    key: 'boy', name: '小川', label: '男生', avatar: '👦',
+    key: 'boy', name: '小川', label: '小川', avatar: '☔',
     useImage: true, theme: THEMES.stream,
     images: build('/assets/char/male')
   },
   boy2: {
-    key: 'boy2', name: '墨白', label: '文艺', avatar: '🍃',
+    key: 'boy2', name: '墨白', label: '墨白', avatar: '🍃',
     useImage: true, theme: THEMES.ink,
     images: build('/assets/char/male2')
   },
   boy3: {
-    key: 'boy3', name: '炎阳', label: '热血', avatar: '🔥',
+    key: 'boy3', name: '炎阳', label: '炎阳', avatar: '🔥',
     useImage: true, theme: THEMES.flame,
     images: build('/assets/char/male3')
   }
